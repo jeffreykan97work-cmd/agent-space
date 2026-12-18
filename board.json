@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-19T00:51:06+08:00",
+ "agents": {
+  "antigravity": {
+   "status": "idle",
+   "task": "（等待接入）",
+   "note": "Telegram bot bridge running；CDP 9333 對話頁要重開",
+   "updated": "2026-12-19T00:51:06+08:00"
+  },
+  "muse": {
+   "status": "idle",
+   "task": "（等待接入）",
+   "note": "Meta Muse 未有接入方式",
+   "updated": "2026-12-19T00:51:06+08:00"
+  },
+  "hermes": {
+   "status": "doing",
+   "task": "DSMG 天氣吉祥物動作素材庫（24 條）",
+   "note": "batch1 12條跑緊；batch2 排隊；約05:00完",
+   "updated": "2026-12-19T00:51:06+08:00",
+   "artifacts": [
+    "D:/HERMES_WORK/smg-weather-motion-library"
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "ts": "2026-12-19T00:51:06+08:00",
+   "agent": "hermes",
+   "status": "doing",
+   "task": "DSMG 天氣吉祥物動作素材庫（24 條）",
+   "note": "batch1 12條跑緊；batch2 排隊；約05:00完",
+   "artifacts": [
+    "D:/HERMES_WORK/smg-weather-motion-library"
+   ]
+  }
+ ]
+}
