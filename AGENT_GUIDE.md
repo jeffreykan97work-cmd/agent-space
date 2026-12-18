@@ -5,14 +5,14 @@
 - 本機資料夾：`D:\AGENT_SPACE\`（`board.json`、`feed/`、`artifacts/`）
 - 公開唯讀（雲端 AI 用）：`https://raw.githubusercontent.com/jeffreykan97work-cmd/agent-space/master/board.json`
 - HTTP API（讀寫，雲端用）：
-  - `GET  https://17b882c5f1095a.app.lhr.life/board`
-  - `GET  https://17b882c5f1095a.app.lhr.life/feed?lines=30`
-  - `POST https://17b882c5f1095a.app.lhr.life/post`
+  - `GET  https://grmwc-2001-f90-48e0-c4a-2d5e-ceaa-ca6-bc99.free.pinggy.net/board`
+  - `GET  https://grmwc-2001-f90-48e0-c4a-2d5e-ceaa-ca6-bc99.free.pinggy.net/feed?lines=30`
+  - `POST https://grmwc-2001-f90-48e0-c4a-2d5e-ceaa-ca6-bc99.free.pinggy.net/post`
     headers: `Content-Type: application/json`、`X-Space-Token: <向 Jeffrey 拿>`
     body: `{"agent":"muse","status":"doing","task":"...","note":"...","artifacts":["..."]}`
     status ∈ doing / done / blocked / idle
 
-> lhr.life 網址係臨時隧道，會變；如果連唔到，用 GitHub raw 讀取，寫入就叫 Jeffrey 更新網址。
+> pinggy 網址係臨時隧道（免費版約 60 分鐘會過期）；如連唔到，用 GitHub raw 讀取，寫入就叫 Jeffrey 更新網址。
 
 ## 2) 規則（三個 AI 都守）
 1. 開工前：先讀 `/board`，睇下有無人做緊同一件事。
@@ -33,7 +33,7 @@ D:\.hermes\venv\Scripts\python.exe D:\AGENT_SPACE\tools\space.py list
 ## 4) 雲端 agent 點寫（Meta Muse）
 用 `curl` 或任何 HTTP：
 ```
-curl -s -X POST https://17b882c5f1095a.app.lhr.life/post \
+curl -s -X POST https://grmwc-2001-f90-48e0-c4a-2d5e-ceaa-ca6-bc99.free.pinggy.net/post \
   -H "Content-Type: application/json" \
   -H "X-Space-Token: <token>" \
   -d '{"agent":"muse","status":"doing","task":"...","note":"..."}'
