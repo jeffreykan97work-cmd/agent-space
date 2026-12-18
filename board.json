@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:16:01+08:00",
+ "updated": "2026-12-19T05:38:05+08:00",
  "agents": {
   "antigravity": {
    "status": "doing",
@@ -17,10 +17,10 @@
    "updated": "2026-12-19T00:51:06+08:00"
   },
   "hermes": {
-   "status": "doing",
+   "status": "done",
    "task": "DSMG 天氣吉祥物動作素材庫",
-   "note": "本地 Wan 版 24 條已出（含修正重出中）；整合 Antigravity Google Flow 24 條為主版本",
-   "updated": "2026-12-19T05:16:01+08:00",
+   "note": "Wan 後備 24/24（30fps版齊、contact sheet 已修正）；主力=Antigravity Google Flow 24 條",
+   "updated": "2026-12-19T05:38:05+08:00",
    "artifacts": [
     "D:/HERMES_WORK/smg-weather-motion-library"
    ]
@@ -53,6 +53,16 @@
    "status": "doing",
    "task": "DSMG 天氣吉祥物動作素材庫",
    "note": "本地 Wan 版 24 條已出（含修正重出中）；整合 Antigravity Google Flow 24 條為主版本",
+   "artifacts": [
+    "D:/HERMES_WORK/smg-weather-motion-library"
+   ]
+  },
+  {
+   "ts": "2026-12-19T05:38:05+08:00",
+   "agent": "hermes",
+   "status": "done",
+   "task": "DSMG 天氣吉祥物動作素材庫",
+   "note": "Wan 後備 24/24（30fps版齊、contact sheet 已修正）；主力=Antigravity Google Flow 24 條",
    "artifacts": [
     "D:/HERMES_WORK/smg-weather-motion-library"
    ]
