@@ -5,3 +5,5 @@ tunnel*.log
 ssh_tunnel*.log
 api.log
 tunnel_url.txt
+pinggy.log
+tunnel3.log
