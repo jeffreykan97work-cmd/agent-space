@@ -1,3 +1,7 @@
 AGENTS.md
 .watch_state.json
 .token
+tunnel*.log
+ssh_tunnel*.log
+api.log
+tunnel_url.txt
