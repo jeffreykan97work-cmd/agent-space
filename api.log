@@ -1,0 +1,23 @@
+token: m2rHgWv3jDS_P5lrGO20Xz5rx-hDW4Zl
+ * Serving Flask app 'board_api'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8711
+ * Running on http://192.168.3.209:8711
+Press CTRL+C to quit
+127.0.0.1 - - [19/Dec/2026 16:55:52] "GET /board HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:55:52] "GET /office HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:55:53] "GET /office HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:55:59] "GET /office HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:55:59] "GET /board HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:55:59] "GET /feed HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:55:59] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 16:56:05] "GET /office HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:56:05] "GET /board HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:56:05] "GET /feed HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:56:05] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [19/Dec/2026 16:57:49] "GET /office HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:57:49] "GET /board HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:57:49] "GET /feed HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 16:57:50] "GET /favicon.ico HTTP/1.1" 404 -
