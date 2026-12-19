@@ -1,0 +1,21 @@
+請寫一個「AI 辦公室」視覺化頁面，要求：
+
+1) 輸出：**單一自包含 HTML 檔**（inline CSS + inline JS，零外部依賴、零 CDN、零圖片檔、零字型外鏈），繁體中文（港澳用詞）。
+2) 用途：給用戶一眼看到 4 個 AI agent 現在喺辦公室邊張枱做緊咩。4 個 agent：hermes（Hermes Agent／我自己）、antigravity（Google Antigravity）、muse（Meta Muse）、deepseek-harness（DeepSeek Harness）。
+3) 資料來源（同源 fetch，每 8 秒 refresh）：
+   - GET /board → JSON：{updated, agents:{<name>:{status,task,note,updated,artifacts:[]}}, tasks:[{ts,agent,status,task,note,artifacts}]}
+   - GET /feed → JSON：{file, lines:[...]}（最新 30 行 markdown-ish 一行一條）
+   - status 值只有 doing / done / blocked / idle。
+4) 設計要求（呢個係重點，唔要醜）：
+   - 深色辦公室風格：深藍 #0b1a2b 底、暖黃燈光 radial-gradient、木色地板橫紋、每張枱有枱燈光暈。
+   - 用 CSS 砌 4 張「辦公枱」卡（2×2 格），每張卡：agent 名字、狀態燈（doing=呼吸綠/黃、done=藍、blocked=紅、idle=灰）、目前 task（大字）、note（細字）、相對時間（3 分鐘前）、artifacts 數量。
+   - 每個 agent 用一個純 CSS 或者 emoji 頭像圓圈，唔准用外部圖片。
+   - 狀態用動畫分等級：doing 有脈動、blocked 有閃、done 有勾。
+   - 底部一條「即時動態」ticker / 列表，顯示 feed 最新 10 行（自動重排，最新在上，帶時間）。
+   - 頂部：標題「AI 辦公室」＋ 最後更新時間 + 一個「live」綠點 + 4 個狀態統計（做緊幾多／完成幾多／卡住幾多）。
+   - 手機優先（390–430px 寬）同時桌面都靚；字體系統無襯線；所有 text 要語意清晰，唔好用 lorem。
+   - 加一個「空狀態」處理（fetch 失敗顯示「連線中斷」提示）。
+5) 技術細節：JS 用 fetch('/board') 同 fetch('/feed')，Promise.all，失敗要 try/catch 並顯示狀態；時間用 new Date(updated) 計「x 分鐘前」；唔要用任何 build step。
+6) 直接回覆完整 HTML 程式碼（由 <!DOCTYPE html> 到 </html>），唔要解釋、唔要多餘前言。
+
+（背景：呢個頁面會由 Python Flask 喺 /office 路徑 serve，所以相對路徑 fetch 一定 work。）

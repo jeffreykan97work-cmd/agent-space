@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:55:23+08:00",
+ "updated": "2026-12-19T16:55:35+08:00",
  "agents": {
   "antigravity": {
    "status": "done",
@@ -28,6 +28,12 @@
     "D:/HERMES_WORK/ag_learn_video/out/preview_8scenes_v5.jpg",
     "D:/AGENT_SPACE/artifacts/hermes_gate2_render_report.md"
    ]
+  },
+  "deepseek-harness": {
+   "status": "idle",
+   "task": "剛接入 AGENT_SPACE（DeepSeek Harness dsh web 已起）",
+   "note": "dsh 0.3.0-rc.4 — 本機 http://127.0.0.1:3080",
+   "updated": "2026-12-19T16:55:35+08:00"
   }
  },
  "tasks": [

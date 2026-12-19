@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI 辦公室</title>
+  <style>
+    :root {
+      --bg-base: #0b1a2b;
+      --bg-deep: #07111d;
+      --wood-1: rgba(66, 44, 28, 0.24);
+      --wood-2: rgba(48, 31, 19, 0.34);
+      --desk-surface: #1b2838;
+      --desk-edge: #3d2b1f;
+      --desk-border: rgba(255, 224, 178, 0.14);
+      --text-main: #f3f6fa;
+      --text-sub: #a9b8ca;
+      --text-muted: #788ba1;
+      --warm-glow: rgba(255, 196, 107, 0.20);
+      --green: #38d39f;
+      --amber: #f7b955;
+      --blue: #52a8ff;
+      --red: #ff5c72;
+      --gray: #8896a8;
+      --radius: 18px;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    /* 深色辦公室背景：深藍底 + 暖黃頂燈 + 木紋地板橫紋 */
+    body {
+      background-image:
+        radial-gradient(ellipse 90% 42% at 50% -5%, rgba(255, 198, 105, 0.24), transparent 72%),
+        radial-gradient(circle at 15% 28%, rgba(255, 180, 90, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 28%, rgba(100, 175, 255, 0.08), transparent 42%),
+        repeating-linear-gradient(
+          0deg,
+          var(--wood-1) 0px,
+          var(--wood-1) 2px,
+          transparent 2px,
+          transparent 34px,
+          var(--wood-2) 34px,
+          var(--wood-2) 36px,
+          transparent 36px,
+          transparent 68px
+        ),
+        linear-gradient(180deg, #0b1a2b 0%, #0d1d2e 55%, #09131f 100%);
+      background-attachment: fixed;
+      padding: 14px 12px 28px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 頂部狀態列 */
+    .topbar {
+      background: rgba(12, 26, 43, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 218, 160, 0.16);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 30%, #ffd58a, #c77d24);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(255, 196, 107, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #fff6e6;
+    }
+
+    .live-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 211, 159, 0.12);
+      border: 1px solid rgba(56, 211, 159, 0.35);
+      color: #8df0cb;
+      font-weight: 600;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .live-pill.offline {
+      background: rgba(255, 92, 114, 0.14);
+      border-color: rgba(255, 92, 114, 0.4);
+      color: #ff9eaa;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: breathe 2s ease-in-out infinite;
+    }
+
+    .live-pill.offline .live-dot {
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+      animation: blink 0.9s step-end infinite;
+    }
+
+    /* 4 個狀態統計 */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box[data-type="doing"] .stat-val { color: var(--amber); }
+    .stat-box[data-type="done"] .stat-val { color: var(--blue); }
+    .stat-box[data-type="blocked"] .stat-val { color: var(--red); }
+    .stat-box[data-type="idle"] .stat-val { color: var(--gray); }
+
+    /* 連線中斷提示 */
+    .error-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 92, 114, 0.16);
+      border: 1px solid rgba(255, 92, 114, 0.45);
+      color: #ffd5dc;
+      font-size: 0.88rem;
+    }
+
+    .error-banner.show {
+      display: flex;
+    }
+
+    .retry-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 92, 114, 0.28);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 2x2 辦公枱網格 */
+    .desks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .desk-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(255, 200, 112, 0.22), transparent 52%),
+        linear-gradient(160deg, rgba(28, 43, 61, 0.94), rgba(16, 28, 42, 0.96));
+      border: 1px solid var(--desk-border);
+      border-bottom: 5px solid var(--desk-edge);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 232, 195, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 178px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* 枱燈光暈 */
+    .desk-card::before {
+      content: "";
+      position: absolute;
+      top: -28px;
+      right: -18px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 207, 120, 0.26) 0%, rgba(255, 190, 92, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* 枱面木條裝飾 */
+    .desk-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #5a3c28, #8c5d39, #4a3120);
+      opacity: 0.9;
+    }
+
+    .desk-card.status-doing {
+      border-color: rgba(247, 185, 85, 0.42);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36), 0 0 22px rgba(247, 185, 85, 0.11);
+    }
+
+    .desk-card.status-done {
+      border-color: rgba(82, 168, 255, 0.38);
+    }
+
+    .desk-card.status-blocked {
+      border-color: rgba(255, 92, 114, 0.52);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36), 0 0 20px rgba(255, 92, 114, 0.14);
+    }
+
+    .desk-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .agent-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+    }
+
+    .avatar.hermes { background: linear-gradient(135deg, #2d5a88, #19324d); }
+    .avatar.antigravity { background: linear-gradient(135deg, #3c6e71, #223b3f); }
+    .avatar.muse { background: linear-gradient(135deg, #6b4c9a, #3a2657); }
+    .avatar.deepseek { background: linear-gradient(135deg, #8c5a2b, #4a2d15); }
+
+    .agent-name-wrap {
+      min-width: 0;
+    }
+
+    .agent-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff6e8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .agent-role {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* 狀態燈與動畫 */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-lamp {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-badge.doing {
+      background: rgba(56, 211, 159, 0.13);
+      border-color: rgba(247, 185, 85, 0.38);
+      color: #ffe29e;
+    }
+    .status-badge.doing .status-lamp {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDoing 1.8s ease-in-out infinite;
+    }
+
+    .status-badge.done {
+      background: rgba(82, 168, 255, 0.14);
+      border-color: rgba(82, 168, 255, 0.38);
+      color: #a8d4ff;
+    }
+    .status-badge.done .status-lamp {
+      width: 15px;
+      height: 15px;
+      background: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      line-height: 1;
+      color: #07111d;
+      font-weight: 900;
+      box-shadow: 0 0 8px rgba(82, 168, 255, 0.55);
+      animation: popIn 0.35s ease;
+    }
+
+    .status-badge.blocked {
+      background: rgba(255, 92, 114, 0.16);
+      border-color: rgba(255, 92, 114, 0.48);
+      color: #ffb0bc;
+    }
+    .status-badge.blocked .status-lamp {
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      animation: flashBlocked 0.75s ease-in-out infinite;
+    }
+
+    .status-badge.idle {
+      background: rgba(136, 150, 168, 0.14);
+      border-color: rgba(136, 150, 168, 0.28);
+      color: #c2cbd6;
+    }
+    .status-badge.idle .status-lamp {
+      background: var(--gray);
+    }
+
+    .desk-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .task-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .task-text.empty {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .note-text {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .desk-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .chip-artifacts {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 207, 120, 0.11);
+      border: 1px solid rgba(255, 207, 120, 0.24);
+      color: #f5d396;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 底部即時動態 */
+    .feed-panel {
+      background: rgba(11, 22, 36, 0.82);
+      border: 1px solid rgba(255, 218, 160, 0.14);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .feed-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffe9c4;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .feed-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .feed-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      padding: 9px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.83rem;
+      align-items: baseline;
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    .feed-time {
+      font-size: 0.74rem;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .feed-msg {
+      color: #dce6f2;
+      word-break: break-word;
+    }
+
+    .feed-msg strong {
+      color: #ffe4ad;
+      font-weight: 600;
+    }
+
+    .feed-msg code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82em;
+    }
+
+    .feed-empty {
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    @keyframes pulseDoing {
+      0%, 100% {
+        background-color: var(--green);
+        box-shadow: 0 0 8px var(--green), 0 0 0 0 rgba(56, 211, 159, 0.45);
+      }
+      50% {
+        background-color: var(--amber);
+        box-shadow: 0 0 12px var(--amber), 0 0 0 5px rgba(247, 185, 85, 0);
+      }
+    }
+
+    @keyframes flashBlocked {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.28; transform: scale(0.82); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.6); }
+      100% { transform: scale(1); }
+    }
+
+    /* 平板 / 桌面 2x2 佈局 */
+    @media (min-width: 720px) {
+      body {
+        padding: 22px 20px 36px;
+      }
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+      }
+      .stats {
+        gap: 10px;
+      }
+      .stat-box {
+        padding: 8px 12px;
+      }
+      .desks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .desk-card {
+        min-height: 200px;
+        padding: 18px 18px 16px;
+      }
+      .feed-item {
+        grid-template-columns: 88px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="topbar-head">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🏢</div>
+          <h1>AI 辦公室</h1>
+        </div>
+        <div class="live-meta">
+          <span id="livePill" class="live-pill">
+            <span class="live-dot"></span>
+            <span id="liveText">LIVE</span>
+          </span>
+          <span id="lastUpdated">等待同步…</span>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="狀態統計">
+        <div class="stat-box" data-type="doing">
+          <span class="stat-label">做緊</span>
+          <span class="stat-val" id="statDoing">0</span>
+        </div>
+        <div class="stat-box" data-type="done">
+          <span class="stat-label">完成</span>
+          <span class="stat-val" id="statDone">0</span>
+        </div>
+        <div class="stat-box" data-type="blocked">
+          <span class="stat-label">卡住</span>
+          <span class="stat-val" id="statBlocked">0</span>
+        </div>
+        <div class="stat-box" data-type="idle">
+          <span class="stat-label">待命</span>
+          <span class="stat-val" id="statIdle">0</span>
+        </div>
+      </section>
+    </header>
+
+    <div id="errorBanner" class="error-banner" role="alert">
+      <span id="errorText">連線中斷，暫時未能讀取辦公室狀態。</span>
+      <button type="button" class="retry-btn" id="retryBtn">立即重試</button>
+    </div>
+
+    <section id="desksGrid" class="desks-grid" aria-label="辦公枱清單"></section>
+
+    <section class="feed-panel" aria-label="即時動態">
+      <div class="feed-header">
+        <div class="feed-title">⚡ 即時動態</div>
+        <div class="feed-sub" id="feedMeta">每 8 秒自動更新</div>
+      </div>
+      <ul id="feedList" class="feed-list">
+        <li class="feed-empty">載入動態中…</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const AGENTS = [
+        { key: "hermes", name: "Hermes Agent", sub: "hermes · 總控助手", emoji: "🪽", avatarClass: "hermes" },
+        { key: "antigravity", name: "Google Antigravity", sub: "antigravity · 工程代理", emoji: "🚀", avatarClass: "antigravity" },
+        { key: "muse", name: "Meta Muse", sub: "muse · 創意與內容", emoji: "🎨", avatarClass: "muse" },
+        { key: "deepseek-harness", name: "DeepSeek Harness", sub: "deepseek-harness · 推理執行", emoji: "🧠", avatarClass: "deepseek" }
+      ];
+
+      const STATUS_LABEL = {
+        doing: "做緊",
+        done: "完成",
+        blocked: "卡住",
+        idle: "待命"
+      };
+
+      const desksGrid = document.getElementById("desksGrid");
+      const feedList = document.getElementById("feedList");
+      const feedMeta = document.getElementById("feedMeta");
+      const lastUpdatedEl = document.getElementById("lastUpdated");
+      const livePill = document.getElementById("livePill");
+      const liveText = document.getElementById("liveText");
+      const errorBanner = document.getElementById("errorBanner");
+      const errorText = document.getElementById("errorText");
+      const retryBtn = document.getElementById("retryBtn");
+
+      const statDoing = document.getElementById("statDoing");
+      const statDone = document.getElementById("statDone");
+      const statBlocked = document.getElementById("statBlocked");
+      const statIdle = document.getElementById("statIdle");
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatInlineMarkdown(str) {
+        return escapeHtml(str)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+
+      function normalizeStatus(status) {
+        const s = String(status || "idle").toLowerCase().trim();
+        return STATUS_LABEL[s] ? s : "idle";
+      }
+
+      function formatRelativeTime(ts) {
+        if (!ts) return "未有紀錄";
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return String(ts);
+        const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+        if (diffSec < 10) return "啱啱";
+        if (diffSec < 60) return diffSec + " 秒前";
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return diffMin + " 分鐘前";
+        const diffHour = Math.floor(diffMin / 60);
+        if (diffHour < 24) return diffHour + " 小時前";
+        const diffDay = Math.floor(diffHour / 24);
+        return diffDay + " 日前";
+      }
+
+      function parseFeedLine(raw) {
+        const line = String(raw ?? "").trim().replace(/^[-*•]\s*/, "");
+        if (!line) return { time: "—", text: "" };
+
+        // 支援 [HH:MM] / 2026-..T.. / HH:MM:SS 放喺行首
+        const isoMatch = line.match(/^\[?(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:?\d{2})?)\]?\s*(?:[-–—|:]\s*)?(.*)$/);
+        if (isoMatch) {
+          const dt = new Date(isoMatch[1]);
+          const tLabel = isNaN(dt.getTime())
+            ? isoMatch[1].slice(11, 16)
+            : dt.toLocaleTimeString("zh-HK", { hour12: false, hour: "2-digit", minute: "2-digit" });
+          return { time: tLabel, text: isoMatch[2] || line };
+        }
+
+        const timeMatch = line.match(/^\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*(?:[-–—|:]\s*)?(.*)$/);
+        if (timeMatch) {
+          return { time: timeMatch[1], text: timeMatch[2] || line };
+        }
+
+        return { time: "動態", text: line };
+      }
+
+      function renderBoard(board) {
+        const agentsData = (board && board.agents && typeof board.agents === "object") ? board.agents : {};
+        const counts = { doing: 0, done: 0, blocked: 0, idle: 0 };
+
+        const html = AGENTS.map((meta) => {
+          const info = agentsData[meta.key] || {};
+          const status = normalizeStatus(info.status);
+          counts[status] += 1;
+
+          const task = (info.task || "").trim();
+          const note = (info.note || "").trim();
+          const artifactsCount = Array.isArray(info.artifacts) ? info.artifacts.length : 0;
+          const relTime = formatRelativeTime(info.updated || (board && board.updated));
+          const lampContent = status === "done" ? "✓" : "";
+
+          return `
+            <article class="desk-card status-${status}">
+              <div class="desk-header">
+                <div class="agent-info">
+                  <div class="avatar ${meta.avatarClass}" aria-hidden="true">${meta.emoji}</div>
+                  <div class="agent-name-wrap">
+                    <div class="agent-name">${escapeHtml(meta.name)}</div>
+                    <div class="agent-role">${escapeHtml(meta.sub)}</div>
+                  </div>
+                </div>
+                <span class="status-badge ${status}">
+                  <span class="status-lamp">${lampContent}</span>
+                  ${STATUS_LABEL[status]}
+                </span>
+              </div>
+
+              <div class="desk-body">
+                <div class="task-text ${task ? "" : "empty"}">
+                  ${task ? escapeHtml(task) : "暫時未有指派工作"}
+                </div>
+                <div class="note-text">
+                  ${note ? escapeHtml(note) : "—"}
+                </div>
+              </div>
+
+              <div class="desk-footer">
+                <span>🕒 ${escapeHtml(relTime)}</span>
+                <span class="chip-artifacts">📦 ${artifactsCount} 件產出</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        desksGrid.innerHTML = html;
+        statDoing.textContent = counts.doing;
+        statDone.textContent = counts.done;
+        statBlocked.textContent = counts.blocked;
+        statIdle.textContent = counts.idle;
+
+        if (board && board.updated) {
+          lastUpdatedEl.textContent = "更新於 " + formatRelativeTime(board.updated);
+        } else {
+          lastUpdatedEl.textContent = "更新於 " + new Date().toLocaleTimeString("zh-HK", { hour12: false });
+        }
+      }
+
+      function renderFeed(feed) {
+        const rawLines = (feed && Array.isArray(feed.lines)) ? feed.lines : [];
+        const latest10 = rawLines
+          .map((l) => String(l ?? "").trim())
+          .filter(Boolean)
+          .slice(-10)
+          .reverse();
+
+        feedMeta.textContent = feed && feed.file
+          ? `${feed.file} · 最新 ${latest10.length} 條`
+          : `最新 ${latest10.length} 條`;
+
+        if (!latest10.length) {
+          feedList.innerHTML = `<li class="feed-empty">暫時未有任何動態紀錄</li>`;
+          return;
+        }
+
+        feedList.innerHTML = latest10.map((line) => {
+          const parsed = parseFeedLine(line);
+          return `
+            <li class="feed-item">
+              <span class="feed-time">${escapeHtml(parsed.time)}</span>
+              <span class="feed-msg">${formatInlineMarkdown(parsed.text)}</span>
+            </li>
+          `;
+        }).join("");
+      }
+
+      function setConnectionState(ok, message) {
+        if (ok) {
+          livePill.classList.remove("offline");
+          liveText.textContent = "LIVE";
+          errorBanner.classList.remove("show");
+        } else {
+          livePill.classList.add("offline");
+          liveText.textContent = "OFFLINE";
+          errorText.textContent = message || "連線中斷，暫時未能讀取辦公室狀態。";
+          errorBanner.classList.add("show");
+        }
+      }
+
+      async function refresh() {
+        try {
+          const [boardRes, feedRes] = await Promise.all([
+            fetch("/board", { cache: "no-store" }),
+            fetch("/feed", { cache: "no-store" })
+          ]);
+
+          if (!boardRes.ok || !feedRes.ok) {
+            throw new Error(`HTTP ${boardRes.status}/${feedRes.status}`);
+          }
+
+          const [board, feed] = await Promise.all([
+            boardRes.json(),
+            feedRes.json()
+          ]);
+
+          renderBoard(board);
+          renderFeed(feed);
+          setConnectionState(true);
+        } catch (err) {
+          setConnectionState(false, `連線中斷（${err.message || "fetch 失敗"}），會自動再試。`);
+          if (!desksGrid.children.length) {
+            renderBoard({ agents: {} });
+          }
+          if (!feedList.children.length) {
+            feedList.innerHTML = `<li class="feed-empty">連線中斷，未能載入動態</li>`;
+          }
+        }
+      }
+
+      retryBtn.addEventListener("click", refresh);
+
+      renderBoard({ agents: {} });
+      refresh();
+      setInterval(refresh, 8000);
+    })();
+  </script>
+</body>
+</html>

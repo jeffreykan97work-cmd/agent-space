@@ -106,6 +106,15 @@ def index():
     return "\n".join(out), 200, {"Content-Type": "text/plain; charset=utf-8"}
 
 
+@app.route("/office")
+@app.route("/office.html")
+def office():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "office.html")
+    if not os.path.exists(p):
+        return "(office.html missing)", 404
+    return open(p, encoding="utf-8").read(), 200, {"Content-Type": "text/html; charset=utf-8"}
+
+
 if __name__ == "__main__":
     print("token:", TOKEN)
     app.run(host="0.0.0.0", port=8711, threaded=True)
