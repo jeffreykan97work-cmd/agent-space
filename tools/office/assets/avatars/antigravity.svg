@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="t">
+  <title id="t">阿飛 — 工程師</title>
+  <defs>
+    <mask id="wrench-cut">
+      <rect width="240" height="260" fill="#fff"/>
+      <rect x="162" y="146" width="24" height="48" rx="7" fill="#000" transform="rotate(-4 174 170)"/>
+    </mask>
+  </defs>
+  <g stroke="#15241F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- striped shirt body -->
+    <path d="M42 262 L49 216 Q57 184 92 174 L148 174 Q184 184 192 216 L198 262 Z" fill="#F1E3C9"/>
+    <path d="M59 195 Q120 215 184 192 M54 216 Q120 238 187 213 M49 239 Q120 260 194 237" fill="none" stroke="#C6B28F" stroke-width="4"/>
+    <!-- overalls -->
+    <path d="M45 262 L48 242 Q75 236 86 240 L84 196 L102 186 L113 216 L128 216 L139 186 L158 196 L156 241 Q181 238 196 243 L196 262 Z" fill="#4B7FB5"/>
+    <path d="M84 196 L102 186 L113 216 L128 216 L139 186 L158 196 L156 241 Q181 238 196 243 L196 262 L45 262 L48 242 Q75 236 86 240 Z" fill="#4B7FB5" opacity=".01"/>
+    <rect x="93" y="205" width="54" height="50" rx="10" fill="#4B7FB5"/>
+    <path d="M105 219 H135" fill="none" stroke="#2C527A" stroke-width="3.2"/>
+    <circle cx="86" cy="200" r="5.5" fill="#E3AE56"/>
+    <circle cx="154" cy="200" r="5.5" fill="#E3AE56"/>
+    <!-- neck -->
+    <path d="M105 141 L105 181 Q120 194 135 181 L135 141 Z" fill="#C98E64"/>
+    <!-- hair back + spikes -->
+    <path d="M65 108 Q48 76 73 56 L64 40 L93 46 Q113 26 136 39 Q164 26 177 53 L193 47 L186 75 Q197 96 176 111 L72 131 Z" fill="#3A2B22"/>
+    <!-- ears -->
+    <ellipse cx="69" cy="116" rx="12" ry="14" fill="#C98E64"/>
+    <ellipse cx="171" cy="116" rx="12" ry="14" fill="#C98E64"/>
+    <!-- head -->
+    <ellipse cx="120" cy="108" rx="54" ry="55" fill="#C98E64"/>
+    <!-- fringe spikes -->
+    <path d="M69 91 L83 59 L96 79 L110 52 L121 76 L139 50 L148 78 L166 61 L174 95 Q146 77 119 81 Q93 85 69 91 Z" fill="#3A2B22"/>
+    <!-- goggles on forehead -->
+    <path d="M66 82 Q120 70 174 82" fill="none" stroke="#2A3B35" stroke-width="7"/>
+    <circle cx="96" cy="82" r="20" fill="#D0E6E4"/>
+    <circle cx="146" cy="82" r="20" fill="#D0E6E4"/>
+    <circle cx="96" cy="82" r="12" fill="#92BEC4" stroke="none"/>
+    <circle cx="146" cy="82" r="12" fill="#92BEC4" stroke="none"/>
+    <path d="M85 76 Q90 70 95 71" fill="none" stroke="#F7F4E9" stroke-width="3"/>
+    <path d="M135 76 Q140 70 145 71" fill="none" stroke="#F7F4E9" stroke-width="3"/>
+    <path d="M116 82 H126" fill="none" stroke-width="5"/>
+    <!-- brows & eyes -->
+    <path d="M84 109 Q94 103 104 107" fill="none" stroke-width="3.8"/>
+    <path d="M136 107 Q146 102 156 108" fill="none" stroke-width="3.8"/>
+    <ellipse cx="96" cy="120" rx="4.7" ry="6.2" fill="#15241F" stroke="none"/>
+    <ellipse cx="145" cy="120" rx="4.7" ry="6.2" fill="#15241F" stroke="none"/>
+    <circle cx="97.5" cy="118" r="1.6" fill="#FFF4D7" stroke="none"/>
+    <circle cx="146.5" cy="118" r="1.6" fill="#FFF4D7" stroke="none"/>
+    <!-- freckles + bandage -->
+    <g fill="#A76845" stroke="none">
+      <circle cx="82" cy="132" r="2"/><circle cx="90" cy="129" r="2"/><circle cx="86" cy="139" r="2"/>
+      <circle cx="158" cy="132" r="2"/><circle cx="150" cy="129" r="2"/><circle cx="154" cy="139" r="2"/>
+    </g>
+    <g transform="rotate(-12 143 138)">
+      <rect x="134" y="133" width="22" height="10" rx="5" fill="#F5DFC0" stroke-width="2.8"/>
+      <circle cx="141" cy="138" r="1.5" fill="#15241F" stroke="none"/>
+      <circle cx="148" cy="138" r="1.5" fill="#15241F" stroke="none"/>
+    </g>
+    <!-- nose & grin -->
+    <path d="M121 123 Q116 131 122 133" fill="none" stroke-width="3.2"/>
+    <path d="M100 143 Q120 158 143 142" fill="none" stroke-width="3.8"/>
+    <path d="M110 148 Q121 153 132 147" fill="none" stroke="#F7E9D2" stroke-width="3"/>
+    <!-- wrench -->
+    <path d="M187 260 L176 198" fill="none" stroke="#15241F" stroke-width="21"/>
+    <path d="M187 260 L176 198" fill="none" stroke="#A9BAC2" stroke-width="12"/>
+    <g mask="url(#wrench-cut)">
+      <circle cx="174" cy="187" r="22" fill="#CBD5D8"/>
+    </g>
+    <ellipse cx="181" cy="238" rx="18" ry="15" fill="#C98E64" transform="rotate(-10 181 238)"/>
+    <!-- little pocket tool -->
+    <path d="M110 223 V238 M117 223 V233" fill="none" stroke="#D6653C" stroke-width="4"/>
+    <path d="M108 223 H121" fill="none" stroke="#F2DFBF" stroke-width="4"/>
+  </g>
+</svg>

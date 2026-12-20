@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARD = os.path.join(ROOT, "board.json")
 FEED_DIR = os.path.join(ROOT, "feed")
 ART = os.path.join(ROOT, "artifacts")
-AGENTS = ["hermes", "antigravity", "muse"]
+AGENTS = ["hermes", "antigravity", "muse", "deepseek-harness", "claude", "gemini", "grok"]
 STATUS_ICON = {"doing": "🔄", "done": "✅", "blocked": "⛔", "idle": "⚪"}
 
 

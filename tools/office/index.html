@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1D4B44">
+  <meta name="description" content="同事館 — 七位 AI 同事的虛擬辦公室。同一個看板，七個崗位，一眼睇晒邊個做緊嘢。">
+  <title>同事館 · AI 同事虛擬辦公室</title>
+  <link rel="icon" href="/office/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/office/office.css?v=1">
+  <script src="/office/office.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳去主要內容</a>
+
+  <div class="page-shell">
+    <header class="masthead" aria-label="同事館頂欄">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>07</span><i></i></div>
+        <div class="brand-copy">
+          <h1>同事館</h1>
+          <p>AGENT ATELIER · 虛擬辦公室</p>
+        </div>
+      </div>
+
+      <div class="metrics" id="metrics" aria-label="同事狀態摘要">
+        <div class="metric" data-state="doing"><span class="metric__num" id="metricDoing">–</span><span class="metric__label">當值中</span></div>
+        <div class="metric" data-state="idle"><span class="metric__num" id="metricIdle">–</span><span class="metric__label">待命中</span></div>
+        <div class="metric" data-state="done"><span class="metric__num" id="metricDone">–</span><span class="metric__label">已交更</span></div>
+        <div class="metric" data-state="blocked"><span class="metric__num" id="metricBlocked">–</span><span class="metric__label">要幫手</span></div>
+        <div class="metric" data-state="stale"><span class="metric__num" id="metricWaiting">–</span><span class="metric__label" title="等緊更新、等待接線或未報到">待更新</span></div>
+      </div>
+
+      <div class="header-actions">
+        <div class="view-tabs" role="tablist" aria-label="檢視模式">
+          <button class="view-tab" id="tabOffice" type="button" role="tab" aria-selected="true" aria-controls="officeView">辦公室</button>
+          <button class="view-tab" id="tabRoster" type="button" role="tab" aria-selected="false" aria-controls="rosterView">同事名冊</button>
+        </div>
+        <button class="icon-btn" id="syncBtn" type="button" aria-label="立即同步看板" title="立即同步看板">
+          <span aria-hidden="true">↻</span>
+        </button>
+        <div class="live-pill" id="livePill" data-mode="loading" role="status">
+          <i aria-hidden="true"></i><span id="liveLabel">連線中</span>
+        </div>
+        <time class="clock" id="clock" aria-label="香港時間">--:--:--</time>
+      </div>
+    </header>
+
+    <div class="offline-banner" id="offlineBanner" role="alert" hidden>
+      <span id="offlineText">連線中斷，暫時未讀到最新看板。</span>
+      <button class="text-btn text-btn--strong" id="offlineRetry" type="button">再試一次</button>
+    </div>
+
+    <main id="main" class="layout">
+      <div class="office-layout" id="officeView" role="tabpanel" aria-labelledby="tabOffice" tabindex="-1">
+        <section class="primary-column" aria-label="工作室全景">
+          <section class="scene-card" aria-labelledby="sceneTitle">
+            <header class="scene-head">
+              <div>
+                <p class="eyebrow">FLOOR 01 · 開放式工作室</p>
+                <h2 id="sceneTitle">今晚，邊個當值？</h2>
+              </div>
+              <div class="scene-tools">
+                <button class="mini-toggle" id="linesToggle" type="button" aria-pressed="true" title="顯示或隱藏同事之間嘅匯報線">
+                  <span class="switch" aria-hidden="true"></span><span>連線圖</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="scene-viewport" id="sceneViewport" tabindex="0" aria-label="工作室全景，可以左右滑動">
+              <div class="scene" id="scene">
+                <img class="scene__bg" src="/office/assets/room.svg" alt="" draggable="false">
+                <svg class="scene__links" id="sceneLinks" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="stations" id="stations"></div>
+                <div class="scene-loader" id="sceneLoader">
+                  <span class="scene-loader__lamp" aria-hidden="true"></span>
+                  <p>開燈中…</p>
+                </div>
+                <span class="scene__stamp" aria-hidden="true">EST. 2026 · MACAU</span>
+              </div>
+            </div>
+
+            <footer class="scene-foot">
+              <div class="legend" aria-label="狀態圖例">
+                <span data-state="doing"><i></i>當值中</span>
+                <span data-state="done"><i></i>已交更</span>
+                <span data-state="idle"><i></i>待命中</span>
+                <span data-state="blocked"><i></i>要幫手</span>
+                <span data-state="stale"><i></i>等緊更新</span>
+                <span data-state="pending"><i></i>等待接線</span>
+              </div>
+              <div class="scene-foot__right">
+                <span class="pan-hint">← 左右滑動全景 →</span>
+                <span class="lines-note">虛線＝匯報 · 橙色流動線＝協作</span>
+              </div>
+            </footer>
+          </section>
+
+          <section class="systems-card" aria-labelledby="systemsTitle">
+            <header class="systems-head">
+              <div>
+                <p class="eyebrow">STUDIO WIRING</p>
+                <h2 id="systemsTitle">工作室管線</h2>
+              </div>
+              <span class="systems-count" id="systemsCount">檢查緊…</span>
+            </header>
+            <ul class="systems-list" id="systemsList" aria-label="本機服務連接狀態"></ul>
+          </section>
+        </section>
+
+        <aside class="side-column" aria-label="同事檔案同值班日誌">
+          <section class="profile-card" id="profileCard" aria-live="polite" aria-label="同事檔案">
+            <div class="profile-skeleton" aria-hidden="true">
+              <div class="sk sk--hero"></div>
+              <div class="sk sk--line"></div>
+              <div class="sk sk--line sk--short"></div>
+              <div class="sk sk--block"></div>
+            </div>
+          </section>
+
+          <section class="feed-card" aria-labelledby="feedTitle">
+            <header class="card-head">
+              <div>
+                <p class="eyebrow">SHIFT LOG</p>
+                <h2 id="feedTitle">值班日誌</h2>
+              </div>
+              <span class="auto-note" id="feedMeta">每 7 秒同步</span>
+            </header>
+            <ol class="feed-list" id="feedList" aria-label="最近交更紀錄">
+              <li class="feed-empty">載入緊工作室紀錄…</li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+
+      <section class="roster-view" id="rosterView" role="tabpanel" aria-labelledby="tabRoster" tabindex="-1" hidden>
+        <header class="roster-head">
+          <div>
+            <p class="eyebrow">THE CREW · 七位同事</p>
+            <h2>同一個看板，七種做法。</h2>
+            <p>每位同事都有自己嘅崗位、衣著同道具。撳開檔案，睇佢嘅接入方式同交更紀錄。</p>
+          </div>
+          <div class="roster-legend">
+            <span><i class="s-dot" data-state="doing"></i>當值中</span>
+            <span><i class="s-dot" data-state="done"></i>已交更</span>
+            <span><i class="s-dot" data-state="pending"></i>等待接線</span>
+            <span><i class="s-dot" data-state="stale"></i>等緊更新</span>
+          </div>
+        </header>
+        <div class="roster-grid" id="rosterGrid"></div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="site-foot__brand">
+        <span class="foot-mark" aria-hidden="true">07</span>
+        <span><strong>同事館</strong> · AGENT ATELIER</span>
+      </div>
+      <p class="site-foot__note">由 AGENT_SPACE 真看板驅動 · 過期狀態會如實標示 · 角色造型為原創</p>
+      <button class="foot-btn" id="copyShareBtn" type="button" title="複製對外／本機辦公室連結">複製分享連結</button>
+    </footer>
+  </div>
+
+  <dialog class="dossier" id="dossierDialog" aria-labelledby="dossierName">
+    <button class="dossier__close" id="dossierClose" type="button" aria-label="關閉同事檔案">關閉 ×</button>
+    <div class="dossier__inner" id="dossierInner"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">同事館需要 JavaScript 先可以讀取即時看板狀態。</div></noscript>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="t">
+  <title id="t">小雙 — 研究分析員</title>
+  <g stroke="#15241F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- twin buns behind head -->
+    <circle cx="72" cy="58" r="26" fill="#202B27"/>
+    <circle cx="168" cy="58" r="26" fill="#202B27"/>
+    <path d="M60 51 Q70 62 80 50 M58 66 Q72 56 82 68" fill="none" stroke="#4A5F55" stroke-width="3.2"/>
+    <path d="M160 50 Q170 62 180 51 M158 68 Q172 56 182 66" fill="none" stroke="#4A5F55" stroke-width="3.2"/>
+    <!-- green blazer -->
+    <path d="M34 262 L42 216 Q51 187 87 175 L153 175 Q189 187 198 216 L206 262 Z" fill="#3D8662"/>
+    <path d="M93 176 L120 230 L147 176 Z" fill="#F1E0C4"/>
+    <path d="M88 175 L67 200 L104 214 L121 190 Z" fill="#2D7052"/>
+    <path d="M152 175 L173 200 L136 214 L119 190 Z" fill="#2D7052"/>
+    <!-- mustard neck scarf -->
+    <path d="M104 180 L120 214 L136 180 Z" fill="#D8AE52"/>
+    <path d="M112 188 H128" fill="none" stroke="#F1D88E" stroke-width="3"/>
+    <!-- blazer details + star pin -->
+    <path d="M88 239 H112" fill="none" stroke="#2B654A" stroke-width="4"/>
+    <path d="M88 252 H112" fill="none" stroke="#2B654A" stroke-width="4"/>
+    <path d="M162 209 L165 219 L175 219 L167 225 L170 235 L162 229 L154 235 L157 225 L149 219 L159 219 Z" fill="#E3AE56" stroke-width="2.8"/>
+    <!-- neck -->
+    <path d="M106 142 L106 179 Q120 191 134 179 L134 142 Z" fill="#C58D68"/>
+    <!-- hair back -->
+    <path d="M64 118 Q55 69 93 50 Q122 38 150 51 Q188 66 176 121 L166 141 L75 141 Z" fill="#202B27"/>
+    <!-- ears + stud earrings -->
+    <ellipse cx="68" cy="117" rx="11" ry="14" fill="#C58D68"/>
+    <ellipse cx="172" cy="117" rx="11" ry="14" fill="#C58D68"/>
+    <path d="M65 142 L73 148 L65 154 L57 148 Z" fill="#E3AE56" stroke-width="3"/>
+    <path d="M175 142 L183 148 L175 154 L167 148 Z" fill="#E3AE56" stroke-width="3"/>
+    <!-- head -->
+    <ellipse cx="120" cy="110" rx="52" ry="54" fill="#C58D68"/>
+    <!-- side swept fringe -->
+    <path d="M68 95 Q73 58 118 56 Q161 55 173 97 Q156 83 139 85 Q119 98 99 82 Q84 85 68 95 Z" fill="#202B27"/>
+    <path d="M102 66 Q126 61 147 72" fill="none" stroke="#41564D" stroke-width="3"/>
+    <!-- brows -->
+    <path d="M83 101 Q93 95 103 100" fill="none" stroke-width="3.5"/>
+    <path d="M136 99 Q147 93 157 99" fill="none" stroke-width="3.5"/>
+    <!-- eyes -->
+    <ellipse cx="96" cy="118" rx="4.8" ry="6.2" fill="#15241F" stroke="none"/>
+    <ellipse cx="143" cy="118" rx="4.8" ry="6.2" fill="#15241F" stroke="none"/>
+    <circle cx="97.5" cy="116" r="1.6" fill="#FFF4D7" stroke="none"/>
+    <circle cx="144.5" cy="116" r="1.6" fill="#FFF4D7" stroke="none"/>
+    <!-- nose / smile / cheeks -->
+    <path d="M121 121 Q116 132 122 134" fill="none" stroke-width="3.2"/>
+    <path d="M103 144 Q121 155 140 143" fill="none" stroke-width="3.7"/>
+    <circle cx="82" cy="137" r="7" fill="#D27E70" stroke="none" opacity=".4"/>
+    <circle cx="158" cy="137" r="7" fill="#D27E70" stroke="none" opacity=".4"/>
+    <!-- prism + hand + rays (right) -->
+    <g>
+      <path d="M184 203 L207 163 L226 205 Z" fill="#D5EEEA"/>
+      <path d="M207 163 L207 205 L184 203 Z" fill="#F5F1DE" stroke-width="3"/>
+      <path d="M207 163 L216 185 L226 205 L207 205 Z" fill="#B8DFCF" opacity=".65" stroke-width="0"/>
+      <path d="M207 163 L226 205 L207 205 Z" fill="none"/>
+      <!-- spectrum -->
+      <path d="M214 170 L233 158" fill="none" stroke="#D8AE52" stroke-width="4"/>
+      <path d="M218 177 L236 170" fill="none" stroke="#BF5F6E" stroke-width="4"/>
+      <path d="M222 184 L238 182" fill="none" stroke="#3D8662" stroke-width="4"/>
+      <path d="M202 162 Q195 153 191 156" fill="none" stroke="#F5EAD1" stroke-width="3.5"/>
+    </g>
+    <ellipse cx="188" cy="223" rx="17" ry="13" fill="#C58D68" transform="rotate(-20 188 223)"/>
+    <!-- notebook + left hand -->
+    <g transform="rotate(-9 56 229)">
+      <rect x="24" y="208" width="62" height="47" rx="6" fill="#E8B85E"/>
+      <path d="M24 221 H86 M48 208 V255" fill="none" stroke="#A87832" stroke-width="3.5"/>
+      <path d="M31 235 H41 M31 244 H41 M57 216 H77 M58 229 H79" fill="none" stroke="#FFF4D7" stroke-width="3"/>
+    </g>
+    <ellipse cx="78" cy="237" rx="13" ry="10" fill="#C58D68" transform="rotate(15 78 237)"/>
+  </g>
+</svg>

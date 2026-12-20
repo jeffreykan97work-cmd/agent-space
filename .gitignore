@@ -4,6 +4,10 @@ AGENTS.md
 tunnel*.log
 ssh_tunnel*.log
 api.log
+api.err.log
+api.pid
+__pycache__/
+*.pyc
 tunnel_url.txt
 pinggy.log
 tunnel3.log

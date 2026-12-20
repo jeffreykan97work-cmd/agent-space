@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" role="img" aria-label="總控台：電話、狀態螢幕、卷宗同黃銅枱燈">
+  <g stroke="#15241F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="130" cy="151" rx="104" ry="8" fill="#15241F" stroke="none" opacity=".18"/>
+    <rect x="45" y="135" width="24" height="17" rx="6" fill="#765020"/>
+    <rect x="191" y="135" width="24" height="17" rx="6" fill="#765020"/>
+    <!-- cabinet -->
+    <rect x="29" y="92" width="202" height="50" rx="14" fill="#B57A2C"/>
+    <path d="M40 119 H220" fill="none" stroke="#87591D" stroke-width="3.2"/>
+    <circle cx="200" cy="128" r="4" fill="#E4B45C" stroke-width="2.4"/>
+    <path d="M154 128 L164 120 L161 128 L174 124 L162 136 Z" fill="#F2DCA7" stroke-width="2.8"/>
+    <!-- desktop -->
+    <rect x="20" y="83" width="220" height="20" rx="10" fill="#E3B25A"/>
+    <path d="M34 88 H111 M162 88 H225" fill="none" stroke="#F6D999" stroke-width="3" opacity=".75"/>
+    <!-- folders -->
+    <g transform="rotate(-5 61 77)">
+      <rect x="35" y="64" width="49" height="20" rx="4" fill="#F2E2C2"/>
+      <rect x="39" y="71" width="46" height="15" rx="4" fill="#C5A36D"/>
+      <path d="M48 66 V74 M56 66 V74" fill="none" stroke="#8E6D3E" stroke-width="2.8"/>
+    </g>
+    <!-- status monitor -->
+    <rect x="92" y="40" width="68" height="40" rx="7" fill="#173F3A"/>
+    <rect x="98" y="46" width="56" height="22" rx="3" fill="#2C5B54" stroke="none"/>
+    <path d="M104 52 H124 M104 58 H137 M104 64 H130" fill="none" stroke="#B5E0CF" stroke-width="2.8"/>
+    <circle cx="144" cy="55" r="4" fill="#E7B453" stroke="none"/>
+    <circle cx="144" cy="64" r="4" fill="#D76A47" stroke="none"/>
+    <rect x="120" y="80" width="12" height="7" fill="#173F3A" stroke="none"/>
+    <rect x="107" y="85" width="39" height="5" rx="2.5" fill="#173F3A" stroke-width="3"/>
+    <!-- lamp -->
+    <ellipse cx="204" cy="83" rx="17" ry="6" fill="#E4B45C"/>
+    <path d="M204 80 Q213 55 198 37" fill="none" stroke-width="5"/>
+    <circle cx="194" cy="56" r="15" fill="#F8E3A1" stroke="none" opacity=".42"/>
+    <path d="M181 43 L207 32 L221 59 L192 66 Z" fill="#E5B352"/>
+    <path d="M189 62 Q196 56 205 61" fill="none" stroke="#F8E3A1" stroke-width="3"/>
+  </g>
+</svg>

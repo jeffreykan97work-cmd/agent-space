@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="t">
+  <title id="t">阿G — 即時情報員</title>
+  <g stroke="#15241F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hoodie body -->
+    <path d="M34 262 L42 216 Q51 186 88 175 L152 175 Q189 186 198 216 L206 262 Z" fill="#334754"/>
+    <!-- hood folds -->
+    <path d="M87 176 Q90 200 118 205 L101 217 Q73 211 66 189 Z" fill="#263A46"/>
+    <path d="M153 176 Q150 200 122 205 L139 217 Q167 211 174 189 Z" fill="#263A46"/>
+    <path d="M92 197 Q120 216 148 197" fill="none" stroke="#4E6573" stroke-width="3.5"/>
+    <!-- orange drawstrings -->
+    <path d="M105 207 Q101 228 105 240 M135 207 Q139 226 136 238" fill="none" stroke="#D6653C" stroke-width="4.5"/>
+    <circle cx="105" cy="242" r="3.5" fill="#E3AE56" stroke-width="2"/>
+    <circle cx="136" cy="240" r="3.5" fill="#E3AE56" stroke-width="2"/>
+    <!-- signal patch -->
+    <rect x="58" y="219" width="44" height="30" rx="8" fill="#566780" stroke-width="3"/>
+    <g fill="none" stroke="#F3E9D4" stroke-width="3">
+      <path d="M72 239 Q80 228 88 239"/>
+      <path d="M67 241 Q80 222 93 241"/>
+      <circle cx="80" cy="241" r="2.5" fill="#E3AE56" stroke="#15241F" stroke-width="2"/>
+    </g>
+    <!-- neck -->
+    <path d="M105 142 L105 182 Q120 195 135 182 L135 142 Z" fill="#E7B28C"/>
+    <!-- silver hair back / undercut -->
+    <path d="M71 92 Q66 58 103 47 Q121 38 142 48 Q178 56 172 94 L168 130 L75 134 Z" fill="#C9D1D5"/>
+    <path d="M79 104 Q73 91 85 83 L85 118 Z" fill="#4C5860"/>
+    <path d="M161 104 Q167 91 155 83 L155 118 Z" fill="#4C5860"/>
+    <!-- ears -->
+    <ellipse cx="69" cy="117" rx="11" ry="14" fill="#E7B28C"/>
+    <ellipse cx="171" cy="117" rx="11" ry="14" fill="#E7B28C"/>
+    <!-- head -->
+    <ellipse cx="120" cy="110" rx="52" ry="55" fill="#E7B28C"/>
+    <!-- swept silver fringe -->
+    <path d="M69 94 Q62 69 86 57 L74 40 L99 46 Q121 30 147 45 L172 38 L164 59 Q179 75 172 97 Q154 77 133 79 Q118 92 98 80 Q82 87 69 94 Z" fill="#D8DEE1"/>
+    <path d="M87 67 Q111 52 138 59 M138 58 Q154 63 163 78" fill="none" stroke="#8E9CA3" stroke-width="3.2"/>
+    <!-- brows -->
+    <path d="M84 102 Q95 96 105 99" fill="none" stroke-width="3.7"/>
+    <path d="M134 98 Q145 92 156 99" fill="none" stroke-width="3.7"/>
+    <!-- eyes -->
+    <ellipse cx="96" cy="117" rx="4.6" ry="5.9" fill="#15241F" stroke="none"/>
+    <ellipse cx="144" cy="117" rx="4.6" ry="5.9" fill="#15241F" stroke="none"/>
+    <circle cx="97.4" cy="115" r="1.5" fill="#FFF4D7" stroke="none"/>
+    <circle cx="145.4" cy="115" r="1.5" fill="#FFF4D7" stroke="none"/>
+    <!-- nose + asym smirk -->
+    <path d="M121 121 Q116 130 122 133" fill="none" stroke-width="3.2"/>
+    <path d="M104 141 Q121 152 141 139" fill="none" stroke-width="3.8"/>
+    <path d="M136 142 Q142 140 145 136" fill="none" stroke-width="3"/>
+    <!-- orange ear stud -->
+    <circle cx="174" cy="129" r="4" fill="#D6653C" stroke-width="2.5"/>
+    <circle cx="81" cy="134" r="7" fill="#D17D6A" stroke="none" opacity=".35"/>
+    <!-- one-ear field headset + boom -->
+    <path d="M65 88 Q119 34 170 83" fill="none" stroke="#253743" stroke-width="6"/>
+    <rect x="157" y="94" width="28" height="39" rx="12" fill="#566780"/>
+    <rect x="164" y="103" width="12" height="21" rx="5" fill="#263A46" stroke="none"/>
+    <path d="M163 132 Q154 153 131 147" fill="none" stroke="#253743" stroke-width="4.2"/>
+    <ellipse cx="127" cy="146" rx="7" ry="5" fill="#D6653C" stroke-width="2.8"/>
+    <!-- handheld radio + left hand -->
+    <g transform="rotate(-7 54 230)">
+      <path d="M41 211 L33 164" fill="none" stroke="#15241F" stroke-width="9"/>
+      <path d="M41 211 L33 164" fill="none" stroke="#5F7385" stroke-width="4"/>
+      <circle cx="33" cy="162" r="5" fill="#D6653C" stroke-width="2.5"/>
+      <rect x="26" y="204" width="48" height="55" rx="9" fill="#455A6C"/>
+      <rect x="34" y="213" width="32" height="20" rx="4" fill="#B7D8C7" stroke-width="3"/>
+      <path d="M40 221 H57 M40 227 H52" fill="none" stroke="#23463F" stroke-width="3"/>
+      <circle cx="61" cy="243" r="4.5" fill="#E3AE56" stroke-width="2.5"/>
+      <circle cx="46" cy="243" r="3" fill="#253743" stroke="none"/>
+      <path d="M42 252 H60 M42 257 H60" fill="none" stroke="#B7C3CC" stroke-width="2.5"/>
+    </g>
+    <ellipse cx="78" cy="228" rx="14" ry="11" fill="#E7B28C" transform="rotate(18 78 228)"/>
+    <!-- signal waves -->
+    <path d="M20 195 Q12 184 20 174 M13 200 Q1 185 13 168" fill="none" stroke="#D6653C" stroke-width="4"/>
+    <!-- right hand resting -->
+    <path d="M185 220 Q194 230 189 253" fill="none" stroke="#334754" stroke-width="20"/>
+    <ellipse cx="189" cy="247" rx="11" ry="13" fill="#E7B28C" transform="rotate(10 189 247)"/>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="t">
+  <title id="t">克勞 — 長文編輯</title>
+  <g stroke="#15241F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shirt sleeves / body -->
+    <path d="M37 262 L45 216 Q54 186 90 175 L150 175 Q187 186 195 216 L204 262 Z" fill="#EBD8BB"/>
+    <!-- terracotta vest -->
+    <path d="M59 262 L64 214 Q69 191 94 178 L105 198 L120 220 L135 198 L146 178 Q172 191 176 214 L182 262 Z" fill="#B9623F"/>
+    <path d="M103 198 L120 225 L137 198" fill="none" stroke="#EED8B9" stroke-width="4"/>
+    <path d="M94 178 L84 196 L112 210 L123 190 Z" fill="#F2DFC5"/>
+    <path d="M146 178 L156 196 L128 210 L117 190 Z" fill="#F2DFC5"/>
+    <!-- bow tie -->
+    <path d="M101 191 L84 181 L84 203 Z" fill="#23463F"/>
+    <path d="M138 191 L155 181 L155 203 Z" fill="#23463F"/>
+    <circle cx="120" cy="192" r="9" fill="#2F5D53"/>
+    <!-- buttons / pencil pocket -->
+    <circle cx="120" cy="240" r="4" fill="#E3AE56" stroke-width="2.5"/>
+    <circle cx="120" cy="255" r="4" fill="#E3AE56" stroke-width="2.5"/>
+    <path d="M158 232 H174 V253 H158 Z" fill="#A95335" stroke-width="3"/>
+    <path d="M164 229 V245 M169 229 V242" fill="none" stroke="#F2DFC5" stroke-width="3"/>
+    <!-- neck -->
+    <path d="M106 142 L106 179 Q120 193 134 179 L134 142 Z" fill="#E3AC86"/>
+    <!-- curly hair back -->
+    <g fill="#6B3D2D">
+      <circle cx="70" cy="93" r="20"/>
+      <circle cx="84" cy="67" r="22"/>
+      <circle cx="114" cy="55" r="24"/>
+      <circle cx="148" cy="59" r="23"/>
+      <circle cx="171" cy="82" r="21"/>
+      <circle cx="178" cy="112" r="17"/>
+      <circle cx="64" cy="116" r="17"/>
+    </g>
+    <!-- ears -->
+    <ellipse cx="69" cy="117" rx="11" ry="14" fill="#E3AC86"/>
+    <ellipse cx="171" cy="117" rx="11" ry="14" fill="#E3AC86"/>
+    <!-- head -->
+    <ellipse cx="120" cy="111" rx="52" ry="54" fill="#E3AC86"/>
+    <!-- wavy fringe -->
+    <path d="M68 94 Q73 60 115 55 Q155 50 173 91 Q158 78 142 82 Q130 69 113 82 Q94 95 68 94 Z" fill="#6B3D2D"/>
+    <path d="M88 82 Q104 65 120 70 M129 71 Q148 64 160 80" fill="none" stroke="#9A6149" stroke-width="3"/>
+    <!-- brows -->
+    <path d="M84 102 Q94 97 104 101" fill="none" stroke-width="3.5"/>
+    <path d="M136 101 Q146 96 156 102" fill="none" stroke-width="3.5"/>
+    <!-- eyes -->
+    <ellipse cx="96" cy="119" rx="4.6" ry="5.9" fill="#15241F" stroke="none"/>
+    <ellipse cx="144" cy="119" rx="4.6" ry="5.9" fill="#15241F" stroke="none"/>
+    <circle cx="97.4" cy="117" r="1.5" fill="#FFF4D7" stroke="none"/>
+    <circle cx="145.4" cy="117" r="1.5" fill="#FFF4D7" stroke="none"/>
+    <!-- round glasses -->
+    <circle cx="96" cy="119" r="20" fill="none" stroke="#213B35" stroke-width="3.8"/>
+    <circle cx="144" cy="119" r="20" fill="none" stroke="#213B35" stroke-width="3.8"/>
+    <path d="M116 118 Q120 113 124 118" fill="none" stroke="#213B35" stroke-width="3.2"/>
+    <path d="M76 115 L68 111 M164 115 L172 111" fill="none" stroke="#213B35" stroke-width="3.2"/>
+    <!-- nose / gentle smile / laugh lines -->
+    <path d="M121 122 Q116 133 123 135" fill="none" stroke-width="3.2"/>
+    <path d="M104 145 Q121 155 139 145" fill="none" stroke-width="3.6"/>
+    <path d="M96 141 L93 144 M145 141 L148 144" fill="none" stroke-width="2.8"/>
+    <circle cx="82" cy="137" r="7" fill="#D27F6A" stroke="none" opacity=".38"/>
+    <circle cx="158" cy="137" r="7" fill="#D27F6A" stroke="none" opacity=".38"/>
+    <!-- manuscript stack + left hand -->
+    <g transform="rotate(8 56 222)">
+      <rect x="24" y="204" width="59" height="52" rx="5" fill="#D8C6A8"/>
+      <rect x="20" y="198" width="59" height="52" rx="5" fill="#F5EAD1"/>
+      <path d="M30 212 H58 M30 222 H66 M30 232 H63 M30 242 H56" fill="none" stroke="#6B7268" stroke-width="3"/>
+      <path d="M61 218 l4 4 l7 -8" fill="none" stroke="#3E8060" stroke-width="3.2"/>
+      <path d="M60 232 l4 4 l7 -8" fill="none" stroke="#3E8060" stroke-width="3.2"/>
+      <path d="M61 243 l4 4 l7 -8" fill="none" stroke="#3E8060" stroke-width="3.2"/>
+    </g>
+    <ellipse cx="79" cy="235" rx="12" ry="10" fill="#E3AC86" transform="rotate(-15 79 235)"/>
+    <!-- red editing pencil + right hand -->
+    <g transform="rotate(13 194 220)">
+      <rect x="186" y="178" width="16" height="68" rx="3" fill="#D6653C"/>
+      <path d="M186 186 H202 M186 197 H202" fill="none" stroke="#F1C0A8" stroke-width="3"/>
+      <path d="M186 178 L194 161 L202 178 Z" fill="#F1DDC0"/>
+      <path d="M191 168 L194 161 L197 168 Z" fill="#233E37" stroke="none"/>
+      <rect x="186" y="240" width="16" height="12" rx="3" fill="#E9AEB0"/>
+    </g>
+    <ellipse cx="188" cy="233" rx="13" ry="11" fill="#E3AC86" transform="rotate(-20 188 233)"/>
+  </g>
+</svg>

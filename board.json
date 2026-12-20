@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T22:44:21+08:00",
+ "updated": "2026-12-20T21:58:30+08:00",
  "agents": {
   "antigravity": {
    "status": "doing",
@@ -26,10 +26,35 @@
    ]
   },
   "deepseek-harness": {
-   "status": "idle",
-   "task": "剛接入 AGENT_SPACE（DeepSeek Harness dsh web 已起）",
-   "note": "dsh 0.3.0-rc.4 — 本機 http://127.0.0.1:3080",
-   "updated": "2026-12-19T16:55:35+08:00"
+   "status": "done",
+   "task": "打造 AI 同事館：七位同事角色、虛擬辦公室與即時連線",
+   "note": "已完成：7 位原創角色＋黃昏工作室場景、同事名冊／完整檔案／值班日誌；/office 改讀真 /office/api/snapshot（board+feed+5 個服務 probes）；Claude/Gemini/Grok 經 ai_dispatch.js 自動上報；Muse 明示等待接線；17 組 browser E2E＋9 組 runtime/API＋connector tests 全 PASS，390–1920 無 overflow。",
+   "updated": "2026-12-20T21:58:30+08:00",
+   "artifacts": [
+    "D:/HERMES_WORK/agent-office/office/index.html",
+    "D:/HERMES_WORK/agent-office/README.md"
+   ]
+  },
+  "claude": {
+   "status": "blocked",
+   "task": "最近一次網頁派工（長文編輯）",
+   "note": "最近一次網頁派工失敗：搵唔到對話輸入框。已接通自動上報，下次派工會即時更新。",
+   "updated": "2026-12-19T16:52:28+08:00"
+  },
+  "gemini": {
+   "status": "done",
+   "task": "最近一次網頁派工（研究分析員）",
+   "note": "最近一次經 ai_dispatch.js 回覆成功（1495 字）。已接通自動上報，下次派工會即時更新。",
+   "updated": "2026-12-20T08:32:45+08:00",
+   "artifacts": [
+    "gemini_news_out.txt"
+   ]
+  },
+  "grok": {
+   "status": "blocked",
+   "task": "最近一次網頁派工（即時情報員）",
+   "note": "最近一次網頁派工失敗：未收到回覆。已接通自動上報，下次派工會即時更新。",
+   "updated": "2026-12-15T08:36:20+08:00"
   }
  },
  "tasks": [
@@ -170,6 +195,25 @@
    "note": "FAIL（條件式）— 規格全 PASS（1080x1920/60fps/3362 幀、-14.0 LUFS、TP -1.8 dBTP、零解碼錯誤、QR 5/5 可解），但有 1 項 P0（S3 巨字「最低約」倒數經 20/19/18/17°C 非真實最低溫，且 f1070-1119 顯示 16 而圖表係 14）＋4 項 P1（音軌 +42.67ms=2.56 幀偏移→remux 即修；S6/S8 pop 配 pulse 唔配卡片彈出，早 0.7-3.5 秒；S1 膠囊寫「澳門氣象推送」≠其餘「天氣推送」；Hero3 DSMG 徽章 45-54px）要修後重交",
    "artifacts": [
     "D:/AGENT_SPACE/artifacts/hermes_v6_gate3_audit.md"
+   ]
+  },
+  {
+   "ts": "2026-12-20T21:41:14+08:00",
+   "agent": "deepseek-harness",
+   "status": "doing",
+   "task": "打造 AI 同事館：升級虛擬辦公室、七位同事角色形象與即時連線",
+   "note": "建置中：保留原本 /office 網址，加入新角色場景、即時看板同網頁代理自動上報。",
+   "artifacts": []
+  },
+  {
+   "ts": "2026-12-20T21:58:30+08:00",
+   "agent": "deepseek-harness",
+   "status": "done",
+   "task": "打造 AI 同事館：七位同事角色、虛擬辦公室與即時連線",
+   "note": "已完成：7 位原創角色＋黃昏工作室場景、同事名冊／完整檔案／值班日誌；/office 改讀真 /office/api/snapshot（board+feed+5 個服務 probes）；Claude/Gemini/Grok 經 ai_dispatch.js 自動上報；Muse 明示等待接線；17 組 browser E2E＋9 組 runtime/API＋connector tests 全 PASS，390–1920 無 overflow。",
+   "artifacts": [
+    "D:/HERMES_WORK/agent-office/office/index.html",
+    "D:/HERMES_WORK/agent-office/README.md"
    ]
   }
  ]

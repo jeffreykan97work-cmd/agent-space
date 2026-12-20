@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="t">
+  <title id="t">繆思 — 創意總監</title>
+  <defs>
+    <mask id="palette-hole">
+      <rect width="240" height="260" fill="#fff"/>
+      <ellipse cx="79" cy="237" rx="6" ry="5" fill="#000" transform="rotate(-15 79 237)"/>
+    </mask>
+  </defs>
+  <g stroke="#15241F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- blouse -->
+    <path d="M37 262 L45 216 Q52 187 88 175 L152 175 Q189 187 196 216 L203 262 Z" fill="#EED6B9"/>
+    <!-- scarf -->
+    <path d="M79 175 Q118 196 162 175 L153 207 Q123 227 88 208 Z" fill="#BF5F6E"/>
+    <path d="M91 190 Q119 207 150 190" fill="none" stroke="#E7A0A7" stroke-width="3"/>
+    <!-- neck -->
+    <path d="M106 142 L106 178 Q120 191 134 178 L134 142 Z" fill="#BD8262"/>
+    <!-- huge curly hair -->
+    <g fill="#2D222D">
+      <circle cx="68" cy="72" r="26"/>
+      <circle cx="100" cy="55" r="28"/>
+      <circle cx="138" cy="55" r="29"/>
+      <circle cx="169" cy="76" r="26"/>
+      <circle cx="173" cy="112" r="23"/>
+      <circle cx="67" cy="111" r="23"/>
+      <circle cx="77" cy="140" r="21"/>
+      <circle cx="162" cy="140" r="21"/>
+    </g>
+    <!-- ears + gold earrings -->
+    <ellipse cx="72" cy="118" rx="10" ry="13" fill="#BD8262"/>
+    <ellipse cx="168" cy="118" rx="10" ry="13" fill="#BD8262"/>
+    <circle cx="68" cy="148" r="12" fill="none" stroke="#E3AE56" stroke-width="5.5"/>
+    <circle cx="172" cy="148" r="12" fill="none" stroke="#E3AE56" stroke-width="5.5"/>
+    <!-- face -->
+    <ellipse cx="120" cy="111" rx="50" ry="52" fill="#BD8262"/>
+    <!-- curls on forehead -->
+    <g fill="#2D222D">
+      <circle cx="80" cy="89" r="18"/>
+      <circle cx="103" cy="74" r="19"/>
+      <circle cx="132" cy="70" r="19"/>
+      <circle cx="158" cy="86" r="18"/>
+      <circle cx="150" cy="62" r="14"/>
+    </g>
+    <!-- beret -->
+    <path d="M64 62 Q70 28 117 19 Q165 11 188 45 Q193 58 181 69 Q151 56 118 63 Q89 70 64 62 Z" fill="#BF5F6E"/>
+    <path d="M143 22 Q145 10 156 9" fill="none" stroke-width="4.5"/>
+    <path d="M80 55 Q118 38 166 51" fill="none" stroke="#DE8B95" stroke-width="3.5"/>
+    <!-- brows -->
+    <path d="M83 98 Q93 93 103 98" fill="none" stroke-width="3.2"/>
+    <path d="M137 98 Q147 91 157 96" fill="none" stroke-width="3.2"/>
+    <!-- open eye (left), winking eye (right) -->
+    <ellipse cx="94" cy="114" rx="5" ry="6" fill="#15241F" stroke="none"/>
+    <circle cx="95.5" cy="112" r="1.5" fill="#FFF4D7" stroke="none"/>
+    <path d="M138 114 Q150 105 161 114" fill="none" stroke-width="3.8"/>
+    <path d="M160 111 L165 106 M154 108 L156 102" fill="none" stroke-width="2.8"/>
+    <!-- nose + lips -->
+    <path d="M121 117 Q116 127 122 129" fill="none" stroke-width="3.2"/>
+    <path d="M105 138 Q112 133 120 138 Q128 133 136 138 Q124 149 105 138 Z" fill="#A94B5E" stroke-width="3"/>
+    <!-- cheeks -->
+    <circle cx="83" cy="133" r="8" fill="#D4776E" stroke="none" opacity=".45"/>
+    <circle cx="154" cy="134" r="8" fill="#D4776E" stroke="none" opacity=".45"/>
+    <!-- palette + left hand -->
+    <g transform="rotate(-12 64 225)">
+      <ellipse cx="64" cy="225" rx="50" ry="31" fill="#D8AC76" mask="url(#palette-hole)"/>
+      <circle cx="40" cy="216" r="7" fill="#BF5F6E" stroke="none"/>
+      <circle cx="58" cy="208" r="6" fill="#3D8662" stroke="none"/>
+      <circle cx="82" cy="210" r="7" fill="#E3AE56" stroke="none"/>
+      <circle cx="49" cy="234" r="6" fill="#E7D6BC" stroke="none"/>
+      <circle cx="95" cy="227" r="6" fill="#4277AE" stroke="none"/>
+    </g>
+    <ellipse cx="93" cy="224" rx="13" ry="10" fill="#BD8262" transform="rotate(22 93 224)"/>
+    <!-- brush + right hand -->
+    <path d="M190 175 L168 258" fill="none" stroke="#15241F" stroke-width="14"/>
+    <path d="M190 175 L168 258" fill="none" stroke="#C68E56" stroke-width="7"/>
+    <path d="M187 177 Q184 152 196 145 Q204 163 197 185 Z" fill="#BF5F6E"/>
+    <path d="M194 148 Q201 161 196 174" fill="none" stroke="#E7A0A7" stroke-width="3"/>
+    <ellipse cx="174" cy="238" rx="14" ry="11" fill="#BD8262" transform="rotate(-15 174 238)"/>
+    <!-- sparkle -->
+    <path d="M211 194 L213 202 L221 204 L213 206 L211 214 L209 206 L201 204 L209 202 Z" fill="#E3AE56" stroke-width="2.5"/>
+  </g>
+</svg>
