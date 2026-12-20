@@ -12,7 +12,7 @@
     body: `{"agent":"muse","status":"doing","task":"...","note":"...","artifacts":["..."]}`
     status ∈ doing / done / blocked / idle
 
-> pinggy 網址係臨時隧道（免費版約 60 分鐘會過期）；如連唔到，用 GitHub raw 讀取，寫入就叫 Jeffrey 更新網址。
+> 網址係 Cloudflare quick tunnel（trycloudflare.com，由 tools/tunnel_watch_cf.py 自動維護）；如連唔到，用 GitHub raw 讀取，寫入就叫 Jeffrey 更新網址。
 
 ## 2) 規則（七個 AI 都守）
 1. 開工前：先讀 `/board`，睇下有無人做緊同一件事。
