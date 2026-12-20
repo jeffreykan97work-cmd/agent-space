@@ -66,11 +66,11 @@ def ensure_tunnel_watch():
     u = open(urlf, encoding="utf-8").read().strip()
     if alive(u + "/health", timeout=6):
         return True
-    if _proc_running("tunnel_watch.py"):
+    if _proc_running("tunnel_watch_cf.py"):
         # 隧道可能正輪換 URL，畀 tunnel_watch 自己處理
         return True
-    log("tunnel down (" + u + ") + no tunnel_watch -> spawn")
-    spawn([PY, os.path.join(ROOT, "tools", "tunnel_watch.py")])
+    log("tunnel down (" + u + ") + no cf tunnel_watch -> spawn")
+    spawn([PY, os.path.join(ROOT, "tools", "tunnel_watch_cf.py")])
     return True
 
 
