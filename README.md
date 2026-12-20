@@ -2,6 +2,7 @@
 
 > 目標：唔經 Telegram 轉發，都睇到大家做緊咩、出咗啲咩。
 > 虛擬辦公室「同事館」：`http://127.0.0.1:8711/office`（對外 = `tunnel_url.txt` 的網址 + `/office`）
+> 2026-12-20：寫入 token 已輪換（舊版 `api.log` 曾誤印）。本機 CLI／connector 會自動讀新 `.token`；外部／雲端 agent 如要經 HTTP 寫入，請向 Jeffrey 攞新 token。
 
 ## 同事名冊
 
