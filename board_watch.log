@@ -1,0 +1,7 @@
+[2026-12-20 23:51:01] watchdog start (pid 14264)
+[2026-12-20 23:51:03] board_api down -> restart
+[2026-12-20 23:51:07] board_api restart OK
+[2026-12-20 23:51:10] dsh web down -> restart
+[2026-12-20 23:51:20] dsh restart FAILED
+[2026-12-20 23:52:21] watchdog start (pid 18868)
+[2026-12-20 23:52:21] tunnel down (https://kuhbs-2001-f90-48e0-c4a-40fa-9ba5-74f8-9f6a.run.pinggy-free.link) + no tunnel_watch -> spawn
